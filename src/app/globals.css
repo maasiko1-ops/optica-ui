@@ -8,19 +8,65 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Цвета бренда "Первая оптика" */
+  --color-primary:        #1B6978;
+  --color-primary-dark:   #134e59;
+  --color-primary-light:  #7DC8E8;
+  --color-accent:         #E63946;
+  --color-surface:        #F8F9FA;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Swiper кастомные стрелки */
+.hero-swiper .swiper-button-next,
+.hero-swiper .swiper-button-prev {
+  color: white;
+  background: rgba(255,255,255,0.2);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  backdrop-filter: blur(4px);
+}
+.hero-swiper .swiper-button-next::after,
+.hero-swiper .swiper-button-prev::after {
+  font-size: 16px;
+  font-weight: 700;
+}
+.hero-swiper .swiper-pagination-bullet {
+  background: white;
+  opacity: 0.6;
+}
+.hero-swiper .swiper-pagination-bullet-active {
+  opacity: 1;
+}
+
+.products-swiper .swiper-button-next,
+.products-swiper .swiper-button-prev {
+  color: #1B6978;
+  background: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  top: 40%;
+}
+.products-swiper .swiper-button-next::after,
+.products-swiper .swiper-button-prev::after {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Скрыть скроллбар для шорткатов */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
